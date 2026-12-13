@@ -8,11 +8,11 @@
   <br /><br />
 
   <p>
-    <img src="https://img.shields.io/badge/ECNU-DaSE-1F6FEB?style=flat-square&logo=academia&logoColor=white" alt="ECNU DaSE" />
+    <img src="https://img.shields.io/badge/ECNU_(985)-DaSE_Undergrad-1F6FEB?style=flat-square&logo=academia&logoColor=white" alt="ECNU DaSE" />
     <img src="https://img.shields.io/badge/Location-Shanghai%2C%20China-24292F?style=flat-square" alt="Shanghai, China" />
-    <img src="https://img.shields.io/badge/Focus-Go%20%C2%B7%20AI%20Agents%20%C2%B7%20Systems-0E7490?style=flat-square" alt="Focus" />
-    <a href="mailto:zhichenghe40@gmail.com">
-      <img src="https://img.shields.io/badge/Email-zhichenghe40%40gmail.com-334155?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
+    <img src="https://img.shields.io/badge/Seeking-AI%20Agent%20%2F%20Go%20Backend%20Intern-0E7490?style=flat-square" alt="Open to Internships" />
+    <a href="mailto:2295832638@qq.com">
+      <img src="https://img.shields.io/badge/Email-2295832638%40qq.com-334155?style=flat-square&logo=minutemailer&logoColor=white" alt="Email" />
     </a>
   </p>
 </div>
@@ -21,10 +21,35 @@
 
 ### About Me · 关于我
 
-- **Education / 教育背景**：Undergraduate student at the **School of Data Science and Engineering (DaSE), East China Normal University (ECNU)** · 华东师范大学数据科学与工程学院本科生。
-- **Focus / 技术方向**：Building and exploring **Go backend services**, **AI Agent frameworks**, and **computer systems** · 专注于 **Go 工程开发**、**AI Agent 框架**与**计算机系统底层**。
-- **Open Source / 开源参与**：Contributing to Go-based AI Agent ecosystems (`google/adk-go`, `cloudwego/eino-ext`) · 积极参与 Go 生态 AI Agent 开源框架贡献。
-- **Collaboration / 交流合作**：Open to technical discussions, open-source collaboration, and engineering internship opportunities · 欢迎技术交流、开源协作与工程实习机会。
+- **Education / 教育背景**：B.S. in **Data Science and Big Data Technology**, School of Data Science and Engineering (**DaSE**), **East China Normal University (ECNU, 985 / Double First-Class)** (`2025.09 – 2029.06`) · Core GPA **3.72**, University Scholarship · 华东师范大学（985/双一流）数据科学与工程学院本科在读，核心绩点 3.72，获校级奖学金。
+- **Core Focus / 技术聚焦**：**AI Agent Engineering** (ReAct state machines, Context Engineering, RAG, MCP / Tool Calling, Guardrails) & **High-Concurrency Go Backend Systems** · 专注于 **AI Agent 工程化** 与 **Go 高并发后端架构**。
+- **CS Foundations / 底层基础**：Computer Systems, Data Structures & Algorithms, Operating Systems, Computer Networks, Database Internals, Distributed Systems · 扎实掌握计算机系统、操作系统、计算机网络、数据库内核与分布式系统原理。
+- **Open to Work / 实习意向**：Looking for **AI Agent / Go Backend Engineering Internships** in **Shanghai** (available immediately) · 寻找上海 **AI Agent / Go 后端开发实习**（随时到岗）。
+
+---
+
+### Featured Project · 核心项目架构
+
+#### High-Reliability Distributed AI Agent Async Orchestration & Tool-Calling Engine
+**高可靠分布式 AI Agent 异步编排与工具调用引擎** · Architecture & Core Development (`2026.06 – 2026.08`)  
+`Go` · `net/http` · `SSE` · `PostgreSQL` · `MCP (JSON-RPC 2.0)` · `Bulkhead` · `Docker`
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-metrics-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/project-metrics-light.svg" />
+    <img alt="Agent Orchestration Engine Benchmark Metrics" src="./assets/project-metrics-light.svg" width="100%" />
+  </picture>
+</div>
+
+<br />
+
+Built from scratch with the **Go standard library + PostgreSQL** for long-running multi-step AI Agents and multi-tenant tool execution — solving LLM rate-limit jitter, duplicate token burn after process restarts, and noisy-neighbor slow-tool cascading failures:
+
+- **Peak-Shaving Ingress & Lock-Free Scheduling / 接入削峰与无锁并发调度**：Decoupled the critical path via *idempotent persistence + instant `202 Accepted` + Worker Pool + SSE streaming* (**92k QPS**, **P99 2.12ms**). Replaced single-row locks with PostgreSQL `FOR UPDATE SKIP LOCKED` batch claiming and partial indexes, lifting 16-worker scheduling throughput (1.5ms DB RTT) from `565/s` to **`52,034/s` (92.1×)**.
+- **Durable Checkpoint & Tool Idempotency / 断点持久化与工具幂等**：Implemented a ReAct multi-step state machine with **step-level durable checkpoints**, integrating OpenAI-compatible (`/v1/chat/completions`) and **MCP (`JSON-RPC 2.0`)** tool gateways with idempotency keys and `MaxSteps` / token-budget Guardrails to prevent runaway loops and duplicate side effects.
+- **Rate-Limit Resilience & Tenant Isolation / 抗限流重试与多租户舱壁隔离**：Built exponential backoff with **Full Jitter** + DLQ batch replay for LLM `429/503` spikes; designed per-tenant **Bulkhead** concurrency quotas and half-open circuit breakers, keeping healthy tenants at `200/200` completion (**tool call P99 < 1ms**) under sustained slow-tool blocking.
+- **Two-Phase Graceful Shutdown & Chaos Testing / 两阶段优雅停机与混沌演练**：Separated claim vs. in-flight execution `context` (stop claiming first, then flush current-step checkpoints), verified race-free with `go test -race`. Under `30% 429/503` faults + `30` duplicate requests + mid-flight restarts, achieved **`200/200` (100%)** completion with **0 duplicate tool calls** (`198` steps resumed from checkpoints).
 
 ---
 
@@ -37,13 +62,22 @@
 
 ---
 
-### Tech Stack · 技术栈
+### Technical Skills · 专业技能
 
-| Category | Stack |
+| Domain | Stack & Capabilities |
 | :--- | :--- |
-| **Languages** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black) ![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white) |
-| **AI & Agents** | ![ADK-Go](https://img.shields.io/badge/Google_ADK--Go-4285F4?style=flat-square&logo=google&logoColor=white) ![CloudWeGo Eino](https://img.shields.io/badge/CloudWeGo_Eino-1D4ED8?style=flat-square&logo=go&logoColor=white) ![LLM Systems](https://img.shields.io/badge/LLM_%26_AI_Agents-0F172A?style=flat-square) |
-| **Tools & Infra** | ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) |
+| **AI Agent & Protocols** | ![MCP](https://img.shields.io/badge/MCP_(JSON--RPC_2.0)-0F172A?style=flat-square) ![OpenAI Protocol](https://img.shields.io/badge/OpenAI_Compatible-10A37F?style=flat-square) ![ADK-Go](https://img.shields.io/badge/Google_ADK--Go-4285F4?style=flat-square&logo=google&logoColor=white) ![CloudWeGo Eino](https://img.shields.io/badge/CloudWeGo_Eino-1D4ED8?style=flat-square&logo=go&logoColor=white) <br /> ReAct State Machines · Context Engineering · RAG · Tool Calling & Guardrails |
+| **Go & Concurrency** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![Gin](https://img.shields.io/badge/Gin-008ECF?style=flat-square&logo=go&logoColor=white) ![SSE](https://img.shields.io/badge/SSE_Streaming-334155?style=flat-square) ![gRPC](https://img.shields.io/badge/gRPC_%2F_Protobuf-244C5A?style=flat-square) <br /> GMP Scheduler · Escape Analysis · GC · Channel & Context · `net/http` · `httputil.ReverseProxy` |
+| **Database & Cache** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) <br /> B+Tree & Partial Indexes · MVCC · `FOR UPDATE SKIP LOCKED` · ZSET Delay Queue · Lua Atomic Scripts · Multi-Level Caching |
+| **Systems & Tooling** | ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) ![Docker](https://img.shields.io/badge/Docker_%2F_Compose-2496ED?style=flat-square&logo=docker&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![Shell](https://img.shields.io/badge/Shell-4EAA25?style=flat-square&logo=gnubash&logoColor=white) <br /> Virtual Memory · CPU Cache Locality · I/O Multiplexing · `pprof` Flamegraphs · `go test -race` · `wrk` |
+
+---
+
+### Engineering Practice · 工程实践
+
+- **Test-Driven & Verifiable / 测试驱动与工程规范**：Concurrency unit tests, `go test -race` race detection, controlled-variable load benchmarks, clean interface contracts, and containerized delivery via Docker Compose.
+- **Root-Cause & Systems Mindset / 根因排障与底层思维**：Pinpointing concurrency bugs and latency cliffs via `pprof` flamegraphs, network analysis, and reading primary English docs & upstream open-source codebases directly.
+- **High-Leverage Execution / 高效研发与交付**：Strong domain abstraction, AI-assisted edge-case testing & code review workflows, reliable delivery under pressure.
 
 ---
 
@@ -60,5 +94,5 @@
 ---
 
 <div align="center">
-  <sub>Feel free to reach out via <a href="mailto:zhichenghe40@gmail.com">zhichenghe40@gmail.com</a> · 欢迎通过邮件交流</sub>
+  <sub>Open to AI Agent &amp; Go Backend Internships in Shanghai · Reach out at <a href="mailto:2295832638@qq.com">2295832638@qq.com</a></sub>
 </div>
