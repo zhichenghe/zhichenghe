@@ -79,6 +79,7 @@ Built from scratch with the **Go standard library + PostgreSQL** for long-runnin
 
 | Project | Contribution | PR |
 | :--- | :--- | :--- |
+| [**cloudwego/eino**](https://github.com/cloudwego/eino) | Fix upstream stream & goroutine leak in streaming execute middleware on reader close / error / EOF | [#1527](https://github.com/cloudwego/eino/pull/1527) |
 | [**google/adk-go**](https://github.com/google/adk-go) | Fix remote agent event handling by omitting standalone metadata parts from foreign events | [#2932](https://github.com/google/adk-go/pull/2932) |
 | [**cloudwego/eino-ext**](https://github.com/cloudwego/eino-ext) | Support configurable request path suffix in OpenAI model extension | [#1079](https://github.com/cloudwego/eino-ext/pull/1079) |
 
