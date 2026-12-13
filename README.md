@@ -9,8 +9,8 @@
 
   <p>
     <img src="https://img.shields.io/badge/ECNU_(985)-DaSE_Undergrad-1F6FEB?style=flat-square&logo=academia&logoColor=white" alt="ECNU DaSE" />
+    <img src="https://img.shields.io/badge/Intern-3SBio_AI_Agent-0E7490?style=flat-square" alt="AI Agent Intern @ 3SBio" />
     <img src="https://img.shields.io/badge/Location-Shanghai%2C%20China-24292F?style=flat-square" alt="Shanghai, China" />
-    <img src="https://img.shields.io/badge/Seeking-AI%20Agent%20%2F%20Go%20Backend%20Intern-0E7490?style=flat-square" alt="Open to Internships" />
     <a href="mailto:2295832638@qq.com">
       <img src="https://img.shields.io/badge/Email-2295832638%40qq.com-334155?style=flat-square&logo=minutemailer&logoColor=white" alt="Email" />
     </a>
@@ -25,6 +25,20 @@
 - **Core Focus / 技术聚焦**：**AI Agent Engineering** (ReAct state machines, Context Engineering, RAG, MCP / Tool Calling, Guardrails) & **High-Concurrency Go Backend Systems** · 专注于 **AI Agent 工程化** 与 **Go 高并发后端架构**。
 - **CS Foundations / 底层基础**：Computer Systems, Data Structures & Algorithms, Operating Systems, Computer Networks, Database Internals, Distributed Systems · 扎实掌握计算机系统、操作系统、计算机网络、数据库内核与分布式系统原理。
 - **Open to Work / 实习意向**：Looking for **AI Agent / Go Backend Engineering Internships** in **Shanghai** (available immediately) · 寻找上海 **AI Agent / Go 后端开发实习**（随时到岗）。
+
+---
+
+### Experience · 实习经历
+
+#### 3SBio (Listed Pharmaceutical Enterprise) — AI Digital Intelligence Dept. · AI Agent Engineering Intern
+**三生制药（主板上市药企）— AI 数智部门 · AI Agent 开发实习生** (`2026.12 – Present`)  
+`AI Agent` · `Go` · `MCP / Tool Calling` · `RAG / Context Engineering` · `MDM` · `PostgreSQL` · `Redis`
+
+- **Multi-Scenario Agent Orchestration / 多场景 Agent 内部研发与编排**：Core contributor to the enterprise AI platform's Agent engineering across **6 business domains** (*Smart Visit, Hospital Access, AI Coaching, GEO Monitoring, Data Governance, Bonus & Points*), delivering internal workflow orchestration, Context Engineering, and tool-calling pipelines.
+- **Agent Data Foundation & Entity Context / Agent 数据底座与实体上下文构建**：Integrated heterogeneous data sources (`制药-PMO`, `国建-PMO`, `SFE`, external market batches) and helped design a unified **MDM Schema** covering **6 data domains and 23 asset categories** (`HCO / Department / HCP / Product / Territory`), supplying high-consistency entity profiles and structured context injection for Agent reasoning.
+- **MCP Tooling & Deterministic Guardrails / MCP 工具封装与确定性护栏**：Abstracted high-sensitivity workflows (visit cadence advice, hospital access tracking, flow anomaly verification, bonus calculation & audit) into standardized **MCP / Function Calling** tools with strict Schema validation and deterministic rule guardrails to ensure accuracy and controllability.
+- **Hybrid RAG & Anti-Dirty-Context Governance / RAG 知识增强与防脏上下文治理**：Built a hybrid **"Structured Metrics + Knowledge Base Retrieval"** RAG pipeline for product knowledge, inventory/flow, and GEO evidence; designed async data cleaning and contract checks between manual sheets and automated calculations to prevent dirty data from polluting prompts or results.
+- **Low-Latency Agent Backend / Agent 后端服务化与低延迟响应**：Built high-availability **Go** Agent backend services and async task-scheduling APIs, optimizing context assembly and tool execution latency with **Redis multi-level caching** and **PostgreSQL composite indexes** under concurrent multi-scenario traffic.
 
 ---
 
