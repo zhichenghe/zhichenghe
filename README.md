@@ -67,7 +67,15 @@ Built from scratch with the **Go standard library + PostgreSQL** for long-runnin
 
 ---
 
-### Open Source Contributions · 开源贡献
+### Open Source & Projects · 开源项目与社区贡献
+
+#### Original Open-Source Library · 原创开源库
+
+- [**zhichenghe/mcp-guard-go**](https://github.com/zhichenghe/mcp-guard-go) [![CI](https://github.com/zhichenghe/mcp-guard-go/actions/workflows/ci.yml/badge.svg)](https://github.com/zhichenghe/mcp-guard-go/actions/workflows/ci.yml) [![Go Reference](https://pkg.go.dev/badge/github.com/zhichenghe/mcp-guard-go.svg)](https://pkg.go.dev/github.com/zhichenghe/mcp-guard-go)  
+  Zero-dependency deterministic guardrails & multi-tenant reliability middleware for Go MCP (`JSON-RPC 2.0`) and AI Agent tool execution — JSON Schema validation, in-flight singleflight + TTL idempotency, per-tenant Bulkhead, 3-state circuit breaker, and session step/token budgets (`870 ns/op` full pipeline, `go test -race` clean).  
+  面向 Go MCP 与 AI Agent 工具调用的零外部依赖护栏与多租户隔离中间件库。
+
+#### Upstream Community Contributions · 社区 PR 贡献
 
 | Project | Contribution | PR |
 | :--- | :--- | :--- |
