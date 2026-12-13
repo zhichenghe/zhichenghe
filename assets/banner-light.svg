@@ -1,0 +1,51 @@
+<svg width="840" height="200" viewBox="0 0 840 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-light" x1="0" y1="0" x2="840" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F6F8FA"/>
+    </linearGradient>
+    <radialGradient id="glow-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(720 45) rotate(135) scale(260 180)">
+      <stop offset="0%" stop-color="#0969DA" stop-opacity="0.10"/>
+      <stop offset="60%" stop-color="#54AEFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-light" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#D0D7DE" fill-opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="839" height="199" rx="12" fill="url(#bg-light)" stroke="#D0D7DE"/>
+  <rect x="1" y="1" width="838" height="198" rx="11.5" fill="url(#dots-light)"/>
+  <rect x="1" y="1" width="838" height="198" rx="11.5" fill="url(#glow-light)"/>
+
+  <!-- Window controls -->
+  <circle cx="28" cy="24" r="5" fill="#FF5F56" fill-opacity="0.85"/>
+  <circle cx="46" cy="24" r="5" fill="#FFBD2E" fill-opacity="0.85"/>
+  <circle cx="64" cy="24" r="5" fill="#27C93F" fill-opacity="0.85"/>
+  <text x="84" y="28" fill="#57606A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12">~/zhichenghe</text>
+
+  <!-- Subtle top divider -->
+  <line x1="1" y1="44" x2="839" y2="44" stroke="#E5E9F0" stroke-width="1"/>
+
+  <!-- Main Heading -->
+  <text x="36" y="96" fill="#1F2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.4">Hi, I'm Zhicheng He</text>
+  <rect x="336" y="73" width="68" height="26" rx="13" fill="#DDF4FF" stroke="#54AEFF" stroke-opacity="0.5"/>
+  <text x="370" y="90" text-anchor="middle" fill="#0969DA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600">贺治诚</text>
+
+  <!-- Subtitle -->
+  <text x="36" y="128" fill="#57606A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15">Undergrad @ ECNU DaSE  ·  Go Backend &amp; AI Agent Systems  ·  Open Source</text>
+
+  <!-- Terminal prompt line -->
+  <text x="36" y="166" fill="#1A7F37" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="600">$</text>
+  <text x="52" y="166" fill="#24292F" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13.5">go run agent.go --focus "reliable-systems &amp; open-source"</text>
+  <rect x="514" y="154" width="8" height="15" rx="1" fill="#0969DA">
+    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Minimal geometric accent on right -->
+  <g transform="translate(700, 74)">
+    <rect x="0" y="0" width="96" height="96" rx="14" fill="#FFFFFF" stroke="#D0D7DE"/>
+    <text x="48" y="46" text-anchor="middle" fill="#0969DA" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="24" font-weight="700">&lt;/&gt;</text>
+    <text x="48" y="72" text-anchor="middle" fill="#57606A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11">ECNU · DaSE</text>
+  </g>
+</svg>
