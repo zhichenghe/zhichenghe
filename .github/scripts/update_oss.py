@@ -24,7 +24,7 @@ ASSETS_DIR = REPO_ROOT / "assets"
 QUERY = """
 query($login: String!) {
   user(login: $login) {
-    pullRequests(first: 50, orderBy: {field: CREATED_AT, direction: DESC}) {
+    pullRequests(first: 100, orderBy: {field: CREATED_AT, direction: DESC}) {
       nodes {
         number
         title
@@ -40,6 +40,12 @@ query($login: String!) {
             name
           }
         }
+      }
+    }
+    repository(name: "mcp-guard-go") {
+      stargazerCount
+      latestRelease {
+        tagName
       }
     }
   }
@@ -79,7 +85,7 @@ def resolve_token() -> str:
         return ""
 
 
-def fetch_prs() -> list[dict]:
+def fetch_oss_data() -> tuple[list[dict], dict]:
     token = resolve_token()
     if not token:
         raise RuntimeError("GITHUB_TOKEN environment variable (or gh CLI auth) is required")
@@ -100,7 +106,8 @@ def fetch_prs() -> list[dict]:
     if "errors" in data:
         raise RuntimeError(f"GraphQL errors: {data['errors']}")
 
-    nodes = data["data"]["user"]["pullRequests"]["nodes"]
+    user_data = data["data"]["user"]
+    nodes = user_data["pullRequests"]["nodes"]
     upstream: list[dict] = []
     for pr in nodes:
         repo = pr["repository"]
@@ -121,7 +128,8 @@ def fetch_prs() -> list[dict]:
             -p["number"],
         )
     )
-    return upstream
+    guard_repo = user_data.get("repository") or {}
+    return upstream, guard_repo
 
 
 def fmt_stars(count: int) -> str:
@@ -166,7 +174,7 @@ def build_pr_table(prs: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def render_oss_svg(prs: list[dict], theme: str) -> str:
+def render_oss_svg(prs: list[dict], guard_repo: dict, theme: str) -> str:
     dark = theme == "dark"
     bg = "#161B22" if dark else "#FFFFFF"
     border = "#30363D" if dark else "#D0D7DE"
@@ -193,19 +201,23 @@ def render_oss_svg(prs: list[dict], theme: str) -> str:
     if merged_prs > 0 and open_prs > 0:
         pr_sub = f"{merged_prs} merged · {open_prs} active open"
     elif merged_prs > 0:
-        pr_sub = f"{merged_prs} merged across {repo_count} Go repos"
+        pr_sub = f"{merged_prs} merged · {repo_count} Go repos"
     else:
-        pr_sub = f"{open_prs} active across {repo_count} Go repos"
+        pr_sub = f"{open_prs} active · {repo_count} Go repos"
 
     stars_label = f"{total_stars / 1000:.1f}k+" if total_stars >= 1000 else str(total_stars)
-    star_x = 18 + int(len(stars_label) * 15.5) + 4
+    star_x = 18 + int(len(stars_label) * 15.5) + 7
     top_repos = sorted(unique_repos.items(), key=lambda kv: -kv[1])[:3]
     reach_sub = " · ".join(
         REPO_SHORT_NAME.get(name, name.split("/")[-1]) for name, _ in top_repos
     ) or "Go Open Source"
 
+    latest_rel = (guard_repo.get("latestRelease") or {}).get("tagName") or "v0.4.0"
+    guard_sub = f"0 deps · proxy · {latest_rel}"
+
     pr_sub_esc = html.escape(pr_sub)
     reach_sub_esc = html.escape(reach_sub)
+    guard_sub_esc = html.escape(guard_sub)
 
     return f"""<svg width="840" height="118" viewBox="0 0 840 118" fill="none" xmlns="http://www.w3.org/2000/svg">
   <!-- Card 1: Upstream PRs -->
@@ -233,7 +245,7 @@ def render_oss_svg(prs: list[dict], theme: str) -> str:
     <rect x="16" y="0.5" width="56" height="3" rx="1.5" fill="{violet}"/>
     <text x="18" y="29" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="0.5">MCP-GUARD-GO</text>
     <text x="18" y="67" fill="{violet}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="27" font-weight="700">723 ns/op</text>
-    <text x="18" y="96" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">0 deps · proxy · v0.4</text>
+    <text x="18" y="96" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">{guard_sub_esc}</text>
   </g>
 
   <!-- Card 4: Contribution Focus -->
@@ -267,10 +279,14 @@ def update_readme(table_md: str) -> None:
 
 
 def main() -> int:
-    prs = fetch_prs()
+    prs, guard_repo = fetch_oss_data()
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    (ASSETS_DIR / "oss-impact-dark.svg").write_text(render_oss_svg(prs, "dark"), encoding="utf-8")
-    (ASSETS_DIR / "oss-impact-light.svg").write_text(render_oss_svg(prs, "light"), encoding="utf-8")
+    (ASSETS_DIR / "oss-impact-dark.svg").write_text(
+        render_oss_svg(prs, guard_repo, "dark"), encoding="utf-8"
+    )
+    (ASSETS_DIR / "oss-impact-light.svg").write_text(
+        render_oss_svg(prs, guard_repo, "light"), encoding="utf-8"
+    )
     if README_PATH.exists():
         content = README_PATH.read_text(encoding="utf-8")
         if "<!-- OSS-PRS:START -->" in content:

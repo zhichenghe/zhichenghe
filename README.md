@@ -11,7 +11,7 @@
     <img src="https://img.shields.io/badge/ECNU_%28985%29-DaSE_%C2%B7_GPA_3.72-1F6FEB?style=flat-square&logo=academia&logoColor=white" alt="ECNU DaSE" />
     <img src="https://img.shields.io/badge/3SBio-AI_Agent_Intern-0E7490?style=flat-square" alt="AI Agent Intern @ 3SBio" />
     <a href="https://github.com/zhichenghe/mcp-guard-go">
-      <img src="https://img.shields.io/badge/OSS-mcp--guard--go-8250DF?style=flat-square&logo=go&logoColor=white" alt="mcp-guard-go" />
+      <img src="https://img.shields.io/badge/OSS-mcp--guard--go_v0.4.0-8250DF?style=flat-square&logo=go&logoColor=white" alt="mcp-guard-go v0.4.0" />
     </a>
     <a href="mailto:zhichenghe40@gmail.com">
       <img src="https://img.shields.io/badge/Gmail-zhichenghe40%40gmail.com-24292F?style=flat-square&logo=gmail&logoColor=white" alt="Gmail" />
@@ -20,6 +20,14 @@
       <img src="https://img.shields.io/badge/QQ_Mail-2295832638%40qq.com-334155?style=flat-square&logo=minutemailer&logoColor=white" alt="QQ Mail" />
     </a>
   </p>
+
+  <sub>
+    <a href="#open-source">Open Source</a> &nbsp;·&nbsp;
+    <a href="#mcp-guard-go">mcp-guard-go</a> &nbsp;·&nbsp;
+    <a href="#flagship-architecture">Flagship Engine</a> &nbsp;·&nbsp;
+    <a href="#industry-experience">3SBio Experience</a> &nbsp;·&nbsp;
+    <a href="#technical-stack">Tech Stack</a>
+  </sub>
 </div>
 
 ---
@@ -31,10 +39,12 @@
 | **Engineering Focus** | **AI Agent Systems** (ReAct state machines, Context Engineering, Hybrid RAG, MCP Guardrails) & **High-Concurrency Go Backend Infrastructure** |
 | **Current Role** | AI Agent Engineering Intern @ **3SBio** (Listed Pharma, AI Digital Intelligence Dept.) · `2026.12 – Present` |
 | **Education** | B.S. in Data Science & Big Data Technology, **East China Normal University (ECNU, 985 / Double First-Class)** · Core GPA **3.72**, University Scholarship (`2025 – 2029`) |
-| **Open Source** | Author of [**`mcp-guard-go`**](https://github.com/zhichenghe/mcp-guard-go) · Upstream contributor to **CNCF Helm**, **CloudWeGo Eino**, **mark3labs/mcp-go**, and **Google ADK-Go** |
+| **Open Source** | Author of [**`mcp-guard-go`**](https://github.com/zhichenghe/mcp-guard-go) (`v0.4.0`, zero-dep Go library + sidecar proxy) · Upstream contributor to **CNCF Helm**, **CloudWeGo Eino**, **mark3labs/mcp-go**, and **Google ADK-Go** |
 | **Availability** | Open to **AI Agent / Go Backend Engineering Internships** in **Shanghai** (immediate start · 上海随时到岗) |
 
 ---
+
+<a id="open-source"></a>
 
 ### Open Source & Upstream Impact · 开源项目与社区贡献
 
@@ -48,19 +58,35 @@
 
 <br />
 
+<a id="mcp-guard-go"></a>
+
 #### Featured Open-Source Library · 原创开源库
 
 > **[`zhichenghe/mcp-guard-go`](https://github.com/zhichenghe/mcp-guard-go)** &nbsp;
 > [![CI](https://github.com/zhichenghe/mcp-guard-go/actions/workflows/ci.yml/badge.svg)](https://github.com/zhichenghe/mcp-guard-go/actions/workflows/ci.yml)
 > [![Go Reference](https://pkg.go.dev/badge/github.com/zhichenghe/mcp-guard-go.svg)](https://pkg.go.dev/github.com/zhichenghe/mcp-guard-go)
+> [![Release](https://img.shields.io/badge/Release-v0.4.0-1F6FEB?style=flat-square)](https://github.com/zhichenghe/mcp-guard-go/releases/latest)
 > ![Zero Dependencies](https://img.shields.io/badge/deps-zero_%28stdlib%29-1A7F37?style=flat-square)
 > ![Benchmark](https://img.shields.io/badge/pipeline-723_ns%2Fop-8250DF?style=flat-square)
+> ![Fuzzing](https://img.shields.io/badge/fuzz-817k%2B_%C2%B7_-race_clean-0E7490?style=flat-square)
 >
-> Zero-dependency full-duplex security & multi-tenant reliability middleware + standalone sidecar proxy (`v0.4.0`, `cmd/mcp-guard-proxy`) for **MCP (`JSON-RPC 2.0`)** and AI Agent tool-calling pipelines — unifying **tool policy ACLs** (`110 ns/op`), real-world FastMCP/Pydantic/Zod `inputSchema` validation (`anyOf`/`oneOf`/nullable), **singleflight + TTL idempotency** (`202 ns/op`), **token-bucket rate limiting**, bounded-memory **session budgets**, **per-tenant Bulkhead**, **3-state circuit breakers + timeouts + Full-Jitter retries**, **egress Secret/PII redaction**, live **SSE / `isError` / batch** support, **HTTP Server / Client `RoundTripper` / stdio**, and zero-dep **Prometheus `/metrics`** (`go test -race` 80.3% cov & `817k+` fuzz execs clean).
->
-> ```bash
-> go get github.com/zhichenghe/mcp-guard-go
-> ```
+> **Zero-dependency full-duplex security & multi-tenant reliability middleware + standalone sidecar proxy (`mcp-guard-proxy`) for MCP (`JSON-RPC 2.0`) and AI Agent tool-calling pipelines.**
+> <sub>面向 Go MCP 与 AI Agent 工具调用链路的零外部依赖全双工护栏库与独立 Sidecar 代理（兼容 Python FastMCP / TypeScript / Go / Rust MCP 服务端）。</sub>
+
+| Layer | Capabilities & Verified Benchmarks |
+| :--- | :--- |
+| **Ingress Guardrails** | Tool Policy ACL (**`110 ns/op`**) · FastMCP/Pydantic/Zod `inputSchema` validation (`anyOf`/`oneOf`/nullable) · Singleflight + TTL Idempotency (**`202 ns/op`**) · Token-Bucket Rate Limiting · Bounded-Memory Session Budgets · Per-Tenant Bulkhead · 3-State Circuit Breakers + Timeouts + Full-Jitter Retries |
+| **Egress & MCP Spec** | Secret/PII Redaction & Context-Size Cap **before caching** (**`4.94 µs/op`** full pipeline) · Live Streamable HTTP **SSE** · `result.isError: true` awareness · JSON-RPC 2.0 batch support · Zero-dep **Prometheus `/metrics`** + `slog` audit hooks |
+| **Deployment & Proof** | Drop-in **HTTP Server Middleware / Client `RoundTripper` / `stdio`** + standalone **`cmd/mcp-guard-proxy`** sidecar (`SIGTERM` graceful drain, `/healthz`) · **`go test -race` 80.3% coverage** & **`817k+` fuzz executions** clean |
+
+```bash
+# Go library (zero external dependencies)
+go get github.com/zhichenghe/mcp-guard-go
+
+# Standalone sidecar proxy in front of any Python / TypeScript / Rust / Go MCP server
+go install github.com/zhichenghe/mcp-guard-go/cmd/mcp-guard-proxy@latest
+mcp-guard-proxy --listen :8080 --upstream http://127.0.0.1:3000 --config guard.example.json
+```
 
 #### Upstream Pull Requests · 上游社区 PR 贡献 <sub>*(auto-synced daily)*</sub>
 
@@ -77,11 +103,13 @@
 | [**mark3labs/mcp-go**](https://github.com/mark3labs/mcp-go)<br /><sub>★ 9.3k · Go MCP SDK</sub> | fix(server): include Mcp-Session-Id header when initialize upgrades to SSE | <a href="https://github.com/mark3labs/mcp-go/pull/1489"><img src="https://img.shields.io/badge/Open-%231489-238636?style=flat-square" alt="Open #1489" /></a> |
 | [**google/adk-go**](https://github.com/google/adk-go)<br /><sub>★ 9.1k · Google Agent Kit</sub> | fix(plugininternal): gate OnAgentErrorCallback panic details on span capture | <a href="https://github.com/google/adk-go/pull/2933"><img src="https://img.shields.io/badge/Open-%232933-238636?style=flat-square" alt="Open #2933" /></a> |
 | [**google/adk-go**](https://github.com/google/adk-go)<br /><sub>★ 9.1k · Google Agent Kit</sub> | fix(remoteagent): omit standalone metadata parts from foreign events | <a href="https://github.com/google/adk-go/pull/2932"><img src="https://img.shields.io/badge/Open-%232932-238636?style=flat-square" alt="Open #2932" /></a> |
-| [**cloudwego/eino-ext**](https://github.com/cloudwego/eino-ext)<br /><sub>★ 847 · Eino Extensions</sub> | fix(document/parser/pdf): scope font cache per page | <a href="https://github.com/cloudwego/eino-ext/pull/1100"><img src="https://img.shields.io/badge/Open-%231100-238636?style=flat-square" alt="Open #1100" /></a> |
-| [**cloudwego/eino-ext**](https://github.com/cloudwego/eino-ext)<br /><sub>★ 847 · Eino Extensions</sub> | feat(openai): support configurable request path suffix | <a href="https://github.com/cloudwego/eino-ext/pull/1079"><img src="https://img.shields.io/badge/Open-%231079-238636?style=flat-square" alt="Open #1079" /></a> |
+| [**cloudwego/eino-ext**](https://github.com/cloudwego/eino-ext)<br /><sub>★ 848 · Eino Extensions</sub> | fix(document/parser/pdf): scope font cache per page | <a href="https://github.com/cloudwego/eino-ext/pull/1100"><img src="https://img.shields.io/badge/Open-%231100-238636?style=flat-square" alt="Open #1100" /></a> |
+| [**cloudwego/eino-ext**](https://github.com/cloudwego/eino-ext)<br /><sub>★ 848 · Eino Extensions</sub> | feat(openai): support configurable request path suffix | <a href="https://github.com/cloudwego/eino-ext/pull/1079"><img src="https://img.shields.io/badge/Open-%231079-238636?style=flat-square" alt="Open #1079" /></a> |
 <!-- OSS-PRS:END -->
 
 ---
+
+<a id="flagship-architecture"></a>
 
 ### Flagship Architecture · 核心系统架构
 
@@ -123,10 +151,22 @@ Engineered from scratch on **Go stdlib + PostgreSQL** for long-running multi-ste
 
 ---
 
+<a id="industry-experience"></a>
+
 ### Industry Experience · 实习经历
 
 #### 3SBio (Listed Pharmaceutical Enterprise · 三生制药) — AI Digital Intelligence Dept.
 <sub>**AI Agent Engineering Intern · AI Agent 开发实习生** (`2026.12 – Present`) · `AI Agent` · `Go` · `MCP / Tool Calling` · `Hybrid RAG` · `MDM` · `PostgreSQL` · `Redis`</sub>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/enterprise-scope-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/enterprise-scope-light.svg" />
+    <img alt="3SBio Enterprise AI Agent Engineering Scope" src="./assets/enterprise-scope-light.svg" width="100%" />
+  </picture>
+</div>
+
+<br />
 
 - **Multi-Scenario Agent Orchestration**: Core engineering contributor across **6 enterprise business domains** (*Smart Visit, Hospital Access, AI Coaching, GEO Monitoring, Data Governance, Bonus & Points*), building internal workflow orchestration, Context Engineering, and tool-calling pipelines.
 - **Unified MDM Entity Context**: Integrated heterogeneous enterprise feeds (`制药-PMO`, `国建-PMO`, `SFE`, external batches) into a unified **MDM Schema** spanning **6 data domains & 23 asset categories** (`HCO / Dept / HCP / Product / Territory`) for high-consistency Agent context injection.
@@ -145,6 +185,8 @@ Engineered from scratch on **Go stdlib + PostgreSQL** for long-running multi-ste
 
 ---
 
+<a id="technical-stack"></a>
+
 ### Technical Stack & Principles · 技术栈与工程实践
 
 | Domain | Core Stack & Systems Depth |
@@ -152,9 +194,12 @@ Engineered from scratch on **Go stdlib + PostgreSQL** for long-running multi-ste
 | **AI Agent & Protocols** | ![MCP](https://img.shields.io/badge/MCP_%28JSON--RPC_2.0%29-0F172A?style=flat-square) ![OpenAI](https://img.shields.io/badge/OpenAI_Protocol-10A37F?style=flat-square) ![ADK-Go](https://img.shields.io/badge/Google_ADK--Go-1F6FEB?style=flat-square&logo=google&logoColor=white) ![Eino](https://img.shields.io/badge/CloudWeGo_Eino-1D4ED8?style=flat-square&logo=go&logoColor=white) <br /> ReAct State Machines · Context Engineering · Hybrid RAG · Tool Calling & Deterministic Guardrails |
 | **Go & Concurrency** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![Gin](https://img.shields.io/badge/Gin-008ECF?style=flat-square&logo=go&logoColor=white) ![SSE](https://img.shields.io/badge/SSE_Streaming-334155?style=flat-square) ![gRPC](https://img.shields.io/badge/gRPC_%2F_Protobuf-244C5A?style=flat-square) <br /> GMP Scheduler · Escape Analysis · GC Tuning · Channel & Context · `net/http` · `httputil.ReverseProxy` |
 | **Database & Cache** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) <br /> B+Tree & Partial Indexes · MVCC · `FOR UPDATE SKIP LOCKED` · ZSET Delay Queue · Lua Atomic Scripts · Multi-Level Cache |
-| **Systems & Verification** | ![Linux](https://img.shields.io/badge/Linux-334155?style=flat-square&logo=linux&logoColor=white) ![Docker](https://img.shields.io/badge/Docker_%2F_Compose-2496ED?style=flat-square&logo=docker&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![Shell](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white) <br /> Virtual Memory · CPU Cache Locality · I/O Multiplexing · `pprof` Flamegraphs · `go test -race` · `wrk` Chaos Benchmarks |
+| **Systems & Verification** | ![Linux](https://img.shields.io/badge/Linux-334155?style=flat-square&logo=linux&logoColor=white) ![Docker](https://img.shields.io/badge/Docker_%2F_Compose-2496ED?style=flat-square&logo=docker&logoColor=white) ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![Shell](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white) <br /> Virtual Memory · CPU Cache Locality · I/O Multiplexing · `pprof` Flamegraphs · `go test -race` · Go Fuzzing · `wrk` Chaos Benchmarks |
 
-> **Engineering Tenets · 工程信条** — *Verify concurrency with `go test -race` & controlled-variable benchmarks · Debug latency cliffs from `pprof` flamegraphs and upstream source code · Ship clean, zero-bloat abstractions.*
+> **Engineering Tenets · 工程信条**
+> - **Verify Concurrency Rigorously**: Gate every concurrent path with `go test -race`, Go fuzz testing, and chaos-injected fault benchmarks.
+> - **Debug from First Principles**: Trace latency cliffs and edge bugs directly through `pprof` flamegraphs, execution plans, and upstream source code.
+> - **Ship Zero-Bloat Abstractions**: Prefer clean Go stdlib foundations, bounded memory, and deterministic contracts over fragile framework magic.
 
 ---
 
