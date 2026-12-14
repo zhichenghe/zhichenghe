@@ -85,7 +85,7 @@
   <g transform="translate(20, 166)">
     <rect x="0" y="0" width="800" height="118" rx="10" fill="#141320" stroke="#A371F7" stroke-opacity="0.5" stroke-dasharray="5 3"/>
     <text x="16" y="22" fill="#D2A8FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">mcp-guard-go  ·  DETERMINISTIC GUARDRAIL &amp; ISOLATION PIPELINE</text>
-    <text x="784" y="22" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">0 external deps · 870 ns/op · -race clean</text>
+    <text x="784" y="22" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">0 external deps · 707 ns/op · -race clean</text>
 
     <!-- 5 Pipeline Stages -->
     <!-- Stage 1 -->
