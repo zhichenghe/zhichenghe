@@ -56,7 +56,7 @@
 > ![Zero Dependencies](https://img.shields.io/badge/deps-zero_%28stdlib%29-1A7F37?style=flat-square)
 > ![Benchmark](https://img.shields.io/badge/pipeline-723_ns%2Fop-8250DF?style=flat-square)
 >
-> Zero-dependency full-duplex security & multi-tenant reliability middleware (`v0.3.0`) for Go **MCP (`JSON-RPC 2.0`)** and AI Agent tool-calling pipelines — unifying **tool policy ACLs** (`110 ns/op`), raw MCP `inputSchema` validation, **singleflight + TTL idempotency** (`202 ns/op`), **token-bucket rate limiting**, rollback-safe **session budgets**, **per-tenant Bulkhead isolation**, **3-state circuit breakers + timeouts + Full-Jitter retries**, **egress Secret/PII redaction**, **HTTP Server / Client `RoundTripper` / stdio** adapters, and zero-dep **Prometheus `/metrics`** (`go test -race` & `817k+` fuzz execs clean).
+> Zero-dependency full-duplex security & multi-tenant reliability middleware + standalone sidecar proxy (`v0.4.0`, `cmd/mcp-guard-proxy`) for **MCP (`JSON-RPC 2.0`)** and AI Agent tool-calling pipelines — unifying **tool policy ACLs** (`110 ns/op`), real-world FastMCP/Pydantic/Zod `inputSchema` validation (`anyOf`/`oneOf`/nullable), **singleflight + TTL idempotency** (`202 ns/op`), **token-bucket rate limiting**, bounded-memory **session budgets**, **per-tenant Bulkhead**, **3-state circuit breakers + timeouts + Full-Jitter retries**, **egress Secret/PII redaction**, live **SSE / `isError` / batch** support, **HTTP Server / Client `RoundTripper` / stdio**, and zero-dep **Prometheus `/metrics`** (`go test -race` 80.3% cov & `817k+` fuzz execs clean).
 >
 > ```bash
 > go get github.com/zhichenghe/mcp-guard-go
