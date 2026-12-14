@@ -232,8 +232,8 @@ def render_oss_svg(prs: list[dict], theme: str) -> str:
     <rect x="0.5" y="0.5" width="198" height="117" rx="10" fill="{bg}" stroke="{border}"/>
     <rect x="16" y="0.5" width="56" height="3" rx="1.5" fill="{violet}"/>
     <text x="18" y="29" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="0.5">MCP-GUARD-GO</text>
-    <text x="18" y="67" fill="{violet}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="27" font-weight="700">707 ns/op</text>
-    <text x="18" y="96" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">0 deps · 6-stage · v0.2</text>
+    <text x="18" y="67" fill="{violet}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="27" font-weight="700">723 ns/op</text>
+    <text x="18" y="96" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">0 deps · 8-stage · v0.3</text>
   </g>
 
   <!-- Card 4: Contribution Focus -->
