@@ -8,8 +8,8 @@
   <br /><br />
 
   <p>
-    <img src="https://img.shields.io/badge/ECNU_%28985%29-DaSE_%C2%B7_GPA_3.72-1F6FEB?style=flat-square&logo=academia&logoColor=white" alt="ECNU DaSE" />
     <img src="https://img.shields.io/badge/3SBio-AI_Agent_Intern-0E7490?style=flat-square" alt="AI Agent Intern @ 3SBio" />
+    <img src="https://img.shields.io/badge/ECNU_%28985%29-DaSE_%C2%B7_GPA_3.72-1F6FEB?style=flat-square&logo=academia&logoColor=white" alt="ECNU DaSE" />
     <a href="https://github.com/zhichenghe/mcp-guard-go">
       <img src="https://img.shields.io/badge/OSS-mcp--guard--go_v0.4.0-8250DF?style=flat-square&logo=go&logoColor=white" alt="mcp-guard-go v0.4.0" />
     </a>
@@ -22,10 +22,10 @@
   </p>
 
   <sub>
+    <a href="#industry-experience">3SBio Experience</a> &nbsp;·&nbsp;
     <a href="#open-source">Open Source</a> &nbsp;·&nbsp;
     <a href="#mcp-guard-go">mcp-guard-go</a> &nbsp;·&nbsp;
     <a href="#flagship-architecture">Flagship Engine</a> &nbsp;·&nbsp;
-    <a href="#industry-experience">3SBio Experience</a> &nbsp;·&nbsp;
     <a href="#technical-stack">Tech Stack</a>
   </sub>
 </div>
@@ -36,11 +36,45 @@
 
 | | |
 | :--- | :--- |
-| **Engineering Focus** | **AI Agent Systems** (ReAct state machines, Context Engineering, Hybrid RAG, MCP Guardrails) & **High-Concurrency Go Backend Infrastructure** |
 | **Current Role** | AI Agent Engineering Intern @ **3SBio** (Listed Pharma, AI Digital Intelligence Dept.) · `2026.12 – Present` |
+| **Engineering Focus** | **AI Agent Systems** (ReAct state machines, Context Engineering, Hybrid RAG, MCP Guardrails) & **High-Concurrency Go Backend Infrastructure** |
 | **Education** | B.S. in Data Science & Big Data Technology, **East China Normal University (ECNU, 985 / Double First-Class)** · Core GPA **3.72**, University Scholarship (`2025 – 2029`) |
 | **Open Source** | Author of [**`mcp-guard-go`**](https://github.com/zhichenghe/mcp-guard-go) (`v0.4.0`, zero-dep Go library + sidecar proxy) · Upstream contributor to **CNCF Helm**, **CloudWeGo Eino**, **mark3labs/mcp-go**, and **Google ADK-Go** |
 | **Availability** | Open to **AI Agent / Go Backend Engineering Internships** in **Shanghai** (immediate start · 上海随时到岗) |
+
+---
+
+<a id="industry-experience"></a>
+
+### Industry Experience · 实习经历
+
+#### 3SBio (Listed Pharmaceutical Enterprise · 三生制药) — AI Digital Intelligence Dept.
+<sub>**AI Agent Engineering Intern · AI Agent 开发实习生** (`2026.12 – Present`) · `AI Agent` · `Go` · `MCP / Tool Calling` · `Hybrid RAG` · `MDM` · `PostgreSQL` · `Redis`</sub>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/enterprise-scope-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/enterprise-scope-light.svg" />
+    <img alt="3SBio Enterprise AI Agent Engineering Scope" src="./assets/enterprise-scope-light.svg" width="100%" />
+  </picture>
+</div>
+
+<br />
+
+- **Multi-Scenario Agent Orchestration**: Core engineering contributor across **6 enterprise business domains** (*Smart Visit, Hospital Access, AI Coaching, GEO Monitoring, Data Governance, Bonus & Points*), building internal workflow orchestration, Context Engineering, and tool-calling pipelines.
+- **Unified MDM Entity Context**: Integrated heterogeneous enterprise feeds (`制药-PMO`, `国建-PMO`, `SFE`, external batches) into a unified **MDM Schema** spanning **6 data domains & 23 asset categories** (`HCO / Dept / HCP / Product / Territory`) for high-consistency Agent context injection.
+- **Deterministic MCP Tooling & Hybrid RAG**: Encapsulated sensitive operations (visit cadence, hospital access tracking, flow anomaly checks, bonus audit) into schema-validated **MCP tools** with deterministic rule guardrails; built a hybrid *"Structured Metrics + Knowledge Retrieval"* RAG pipeline with async data-contract validation to block dirty context.
+- **Low-Latency Go Agent Backend**: Developed high-availability **Go** Agent services and async scheduling APIs, optimizing context assembly and tool latency via **Redis multi-level caching** and **PostgreSQL composite indexes**.
+
+<details>
+<summary><strong>中文实习详情 · Chinese Details</strong></summary>
+
+- **多场景 Agent 内部研发与编排**：核心参与企业级 AI 平台 **6 大业务场景**（智能拜访、医院准入、AI 陪练、GEO 监测、数据治理、奖金积分）的 Agent 编排、上下文工程与工具调用链路落地。
+- **Agent 数据底座与实体上下文构建**：打通 `制药-PMO`、`国建-PMO`、`SFE` 等多源异构数据，参与统一 **MDM Schema** 建设（覆盖 **6 大数据域、23 类核心资产**），为 Agent 推理提供高一致性实体上下文。
+- **MCP 工具封装与防脏上下文治理**：将高敏业务能力抽象为标准化 MCP / Function Calling 工具并施加确定性规则护栏；构建「结构化指标 + 知识库检索」混合 RAG，并通过异步清洗与数据契约校验防止脏数据污染 Prompt。
+- **Agent 后端服务化与低延迟响应**：基于 **Go** 开发高可用 Agent 后端与异步任务调度接口，结合 **Redis 多级缓存**与 **PostgreSQL 组合索引**优化多场景并发下的上下文组装与调用延迟。
+
+</details>
 
 ---
 
@@ -146,40 +180,6 @@ Engineered from scratch on **Go stdlib + PostgreSQL** for long-running multi-ste
 - **断点持久化与工具幂等**：实现步骤级持久化 Checkpoint 的 ReAct 状态机，统一接入 OpenAI 协议与 MCP (`JSON-RPC 2.0`) 工具网关，结合幂等键与步数/Token 预算护栏防止死循环与重复副作用。
 - **抗限流重试与多租户舱壁隔离**：引入 Full Jitter 指数退避与死信队列批量重放抗 LLM `429/503` 抖动；以租户级 Bulkhead 配额与三态熔断器隔离慢工具故障，保障健康租户 **`200/200` 完成（工具调用 P99 < 1ms）**。
 - **两阶段优雅停机与混沌演练**：隔离认领与执行 `context`，停机前先停领再落盘当前步 Checkpoint；在 `30% 429/503` 注入 + `30` 并发重放 + 中途强重启下实现 **`200/200`（100%）完成、0 重复调用（198 步断点续跑）**。
-
-</details>
-
----
-
-<a id="industry-experience"></a>
-
-### Industry Experience · 实习经历
-
-#### 3SBio (Listed Pharmaceutical Enterprise · 三生制药) — AI Digital Intelligence Dept.
-<sub>**AI Agent Engineering Intern · AI Agent 开发实习生** (`2026.12 – Present`) · `AI Agent` · `Go` · `MCP / Tool Calling` · `Hybrid RAG` · `MDM` · `PostgreSQL` · `Redis`</sub>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/enterprise-scope-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/enterprise-scope-light.svg" />
-    <img alt="3SBio Enterprise AI Agent Engineering Scope" src="./assets/enterprise-scope-light.svg" width="100%" />
-  </picture>
-</div>
-
-<br />
-
-- **Multi-Scenario Agent Orchestration**: Core engineering contributor across **6 enterprise business domains** (*Smart Visit, Hospital Access, AI Coaching, GEO Monitoring, Data Governance, Bonus & Points*), building internal workflow orchestration, Context Engineering, and tool-calling pipelines.
-- **Unified MDM Entity Context**: Integrated heterogeneous enterprise feeds (`制药-PMO`, `国建-PMO`, `SFE`, external batches) into a unified **MDM Schema** spanning **6 data domains & 23 asset categories** (`HCO / Dept / HCP / Product / Territory`) for high-consistency Agent context injection.
-- **Deterministic MCP Tooling & Hybrid RAG**: Encapsulated sensitive operations (visit cadence, hospital access tracking, flow anomaly checks, bonus audit) into schema-validated **MCP tools** with deterministic rule guardrails; built a hybrid *"Structured Metrics + Knowledge Retrieval"* RAG pipeline with async data-contract validation to block dirty context.
-- **Low-Latency Go Agent Backend**: Developed high-availability **Go** Agent services and async scheduling APIs, optimizing context assembly and tool latency via **Redis multi-level caching** and **PostgreSQL composite indexes**.
-
-<details>
-<summary><strong>中文实习详情 · Chinese Details</strong></summary>
-
-- **多场景 Agent 内部研发与编排**：核心参与企业级 AI 平台 **6 大业务场景**（智能拜访、医院准入、AI 陪练、GEO 监测、数据治理、奖金积分）的 Agent 编排、上下文工程与工具调用链路落地。
-- **Agent 数据底座与实体上下文构建**：打通 `制药-PMO`、`国建-PMO`、`SFE` 等多源异构数据，参与统一 **MDM Schema** 建设（覆盖 **6 大数据域、23 类核心资产**），为 Agent 推理提供高一致性实体上下文。
-- **MCP 工具封装与防脏上下文治理**：将高敏业务能力抽象为标准化 MCP / Function Calling 工具并施加确定性规则护栏；构建「结构化指标 + 知识库检索」混合 RAG，并通过异步清洗与数据契约校验防止脏数据污染 Prompt。
-- **Agent 后端服务化与低延迟响应**：基于 **Go** 开发高可用 Agent 后端与异步任务调度接口，结合 **Redis 多级缓存**与 **PostgreSQL 组合索引**优化多场景并发下的上下文组装与调用延迟。
 
 </details>
 
