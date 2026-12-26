@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="248" viewBox="0 0 1120 248" role="img" aria-labelledby="title">
+  <title id="title">Zhicheng He · 贺治诚 — LLM alignment, AI tutoring and reliable agents</title>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".35"><stop stop-color="#101a36"/><stop offset="1" stop-color="#202358"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#4c4eae" stop-opacity=".48"/><stop offset="1" stop-color="#303578" stop-opacity="0"/></radialGradient>
+    <linearGradient id="spectrum" x1="0" x2="1" y1=".6" y2=".25"><stop stop-color="#bdabff"/><stop offset=".45" stop-color="#8899ff"/><stop offset="1" stop-color="#78ece6"/></linearGradient>
+    <pattern id="dot" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.15" fill="#8da2f8" opacity=".34"/></pattern>
+    <clipPath id="frame"><rect width="1120" height="248" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1120" height="248" fill="url(#ink)"/>
+    <ellipse cx="856" cy="128" rx="399" ry="326" fill="url(#light)"/>
+    <rect x="588" width="532" height="248" fill="url(#dot)"/>
+    <g fill="none" stroke="url(#spectrum)" stroke-width="1.45" stroke-opacity=".75">
+    <ellipse rx="82.8" ry="44.1" transform="translate(974 99.4) rotate(14)"/>
+    <ellipse rx="82.2" ry="45.4" transform="translate(973.3 101.8) rotate(23)"/>
+    <ellipse rx="81.3" ry="46" transform="translate(971.4 104.3) rotate(32)"/>
+    <ellipse rx="80.1" ry="45.8" transform="translate(968.2 107) rotate(41)"/>
+    <ellipse rx="78.7" ry="44.8" transform="translate(963.7 109.8) rotate(50)"/>
+    <ellipse rx="77.2" ry="43.2" transform="translate(958.1 112.8) rotate(59)"/>
+    <ellipse rx="75.5" ry="41" transform="translate(951.3 115.8) rotate(68)"/>
+    <ellipse rx="73.8" ry="38.6" transform="translate(943.4 118.8) rotate(77)"/>
+    <ellipse rx="72.2" ry="36.1" transform="translate(934.6 121.8) rotate(86)"/>
+    <ellipse rx="70.7" ry="33.8" transform="translate(924.9 124.8) rotate(95)"/>
+    <ellipse rx="69.4" ry="31.9" transform="translate(914.5 127.8) rotate(104)"/>
+    <ellipse rx="68.3" ry="30.6" transform="translate(903.4 130.6) rotate(113)"/>
+    <ellipse rx="67.6" ry="30" transform="translate(891.8 133.3) rotate(122)"/>
+    <ellipse rx="67.1" ry="30.2" transform="translate(879.7 135.9) rotate(131)"/>
+    <ellipse rx="67" ry="31.2" transform="translate(867.4 138.3) rotate(140)"/>
+    <ellipse rx="67.2" ry="32.8" transform="translate(855 140.4) rotate(149)"/>
+    <ellipse rx="67.8" ry="35" transform="translate(842.6 142.3) rotate(158)"/>
+    <ellipse rx="68.7" ry="37.4" transform="translate(830.3 144) rotate(167)"/>
+    <ellipse rx="69.9" ry="39.9" transform="translate(818.2 145.4) rotate(176)"/>
+    <ellipse rx="71.3" ry="42.2" transform="translate(806.6 146.5) rotate(185)"/>
+    <ellipse rx="72.8" ry="44.1" transform="translate(795.5 147.3) rotate(194)"/>
+    <ellipse rx="74.5" ry="45.4" transform="translate(785.1 147.8) rotate(203)"/>
+    <ellipse rx="76.2" ry="46" transform="translate(775.4 148) rotate(212)"/>
+    <ellipse rx="77.8" ry="45.8" transform="translate(766.6 147.9) rotate(221)"/>
+    <ellipse rx="79.3" ry="44.8" transform="translate(758.7 147.4) rotate(230)"/>
+    <ellipse rx="80.6" ry="43.2" transform="translate(751.9 146.6) rotate(239)"/>
+    <ellipse rx="81.7" ry="41" transform="translate(746.3 145.6) rotate(248)"/>
+    <ellipse rx="82.4" ry="38.6" transform="translate(741.8 144.2) rotate(257)"/>
+    <ellipse rx="82.9" ry="36.1" transform="translate(738.6 142.6) rotate(266)"/>
+    <ellipse rx="83" ry="33.8" transform="translate(736.7 140.7) rotate(275)"/>
+    <ellipse rx="82.8" ry="31.9" transform="translate(736 138.6) rotate(284)"/>
+    <ellipse rx="82.2" ry="30.6" transform="translate(736.7 136.2) rotate(293)"/>
+    <ellipse rx="81.3" ry="30" transform="translate(738.6 133.7) rotate(302)"/>
+    <ellipse rx="80.1" ry="30.2" transform="translate(741.8 131) rotate(311)"/>
+    <ellipse rx="78.7" ry="31.2" transform="translate(746.3 128.2) rotate(320)"/>
+    <ellipse rx="77.2" ry="32.8" transform="translate(751.9 125.2) rotate(329)"/>
+    <ellipse rx="75.5" ry="35" transform="translate(758.7 122.2) rotate(338)"/>
+    <ellipse rx="73.8" ry="37.4" transform="translate(766.6 119.2) rotate(347)"/>
+    <ellipse rx="72.2" ry="39.9" transform="translate(775.4 116.2) rotate(356)"/>
+    <ellipse rx="70.7" ry="42.2" transform="translate(785.1 113.2) rotate(365)"/>
+    <ellipse rx="69.4" ry="44.1" transform="translate(795.5 110.2) rotate(374)"/>
+    <ellipse rx="68.3" ry="45.4" transform="translate(806.6 107.4) rotate(383)"/>
+    <ellipse rx="67.6" ry="46" transform="translate(818.2 104.7) rotate(392)"/>
+    <ellipse rx="67.1" ry="45.8" transform="translate(830.3 102.1) rotate(401)"/>
+    <ellipse rx="67" ry="44.8" transform="translate(842.6 99.7) rotate(410)"/>
+    <ellipse rx="67.2" ry="43.2" transform="translate(855 97.6) rotate(419)"/>
+    <ellipse rx="67.8" ry="41" transform="translate(867.4 95.7) rotate(428)"/>
+    <ellipse rx="68.7" ry="38.6" transform="translate(879.7 94) rotate(437)"/>
+    <ellipse rx="69.9" ry="36.1" transform="translate(891.8 92.6) rotate(446)"/>
+    <ellipse rx="71.3" ry="33.8" transform="translate(903.4 91.5) rotate(455)"/>
+    <ellipse rx="72.8" ry="31.9" transform="translate(914.5 90.7) rotate(464)"/>
+    <ellipse rx="74.5" ry="30.6" transform="translate(924.9 90.2) rotate(473)"/>
+    <ellipse rx="76.2" ry="30" transform="translate(934.6 90) rotate(482)"/>
+    <ellipse rx="77.8" ry="30.2" transform="translate(943.4 90.1) rotate(491)"/>
+    <ellipse rx="79.3" ry="31.2" transform="translate(951.3 90.6) rotate(500)"/>
+    <ellipse rx="80.6" ry="32.8" transform="translate(958.1 91.4) rotate(509)"/>
+    <ellipse rx="81.7" ry="35" transform="translate(963.7 92.4) rotate(518)"/>
+    <ellipse rx="82.4" ry="37.4" transform="translate(968.2 93.8) rotate(527)"/>
+    <ellipse rx="82.9" ry="39.9" transform="translate(971.4 95.4) rotate(536)"/>
+    <ellipse rx="83" ry="42.2" transform="translate(973.3 97.3) rotate(545)"/>
+    </g>
+    <g transform="translate(950.1 189.9)"><circle r="10" fill="#b0dfff" opacity=".2"/><circle r="5" fill="#f4fcff" stroke="#3d4a91" stroke-width="2"/></g>
+    <g transform="translate(767.6 184.4)"><circle r="10" fill="#b0dfff" opacity=".2"/><circle r="5" fill="#f4fcff" stroke="#3d4a91" stroke-width="2"/></g>
+    <g transform="translate(804 80.2)"><circle r="10" fill="#b0dfff" opacity=".2"/><circle r="5" fill="#f4fcff" stroke="#3d4a91" stroke-width="2"/></g>
+    <g transform="translate(974.5 39.7)"><circle r="10" fill="#b0dfff" opacity=".2"/><circle r="5" fill="#f4fcff" stroke="#3d4a91" stroke-width="2"/></g>
+    <g fill="none" stroke="#c8d3ff" stroke-width="1.5" opacity=".8">
+      <path d="M615 36h10m-5-5v10M615 212h10m-5-5v10M1080 36h10m-5-5v10M1080 212h10m-5-5v10"/>
+    </g>
+    <path d="M50 52h47" stroke="#a8acff" stroke-width="3"/>
+    <text x="113" y="60" fill="#c2caff" font-family="KaiTi, STKaiti, SimSun, serif" font-size="26" letter-spacing="6">贺治诚</text>
+    <text x="47" y="147" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="87" letter-spacing="-2">Zhicheng He</text>
+    <text x="50" y="204" fill="#d8e3ff" font-family="Arial, Helvetica, sans-serif" font-size="24">LLM alignment<tspan dx="16" fill="#b4c2ff">·</tspan><tspan dx="16">AI tutoring</tspan><tspan dx="16" fill="#b4c2ff">·</tspan><tspan dx="16">Reliable agents</tspan></text>
+  </g>
+</svg>
