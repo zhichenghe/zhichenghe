@@ -32,6 +32,13 @@
 
 ---
 
+### Merged PRs · 已合并贡献精选
+
+| Upstream PR | Contribution |
+| :--- | :--- |
+| [![Helm #33074 · Merged](https://img.shields.io/badge/Helm_%2333074-Merged-8250DF?style=flat-square&logo=helm&logoColor=white)](https://github.com/helm/helm/pull/33074) | **CNCF Helm** · Disabled HTTP keep-alive in the registry test client. |
+| [![mcp-go #1491 · Merged](https://img.shields.io/badge/mcp--go_%231491-Merged-8250DF?style=flat-square&logo=go&logoColor=white)](https://github.com/mark3labs/mcp-go/pull/1491) | **mark3labs/mcp-go** · Made SSE session tool updates atomic for concurrent readers. |
+
 ### Snapshot · 个人概览
 
 | | |
