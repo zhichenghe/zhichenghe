@@ -21,3 +21,11 @@ My research interests are **LLM alignment, AI tutoring, and reliable tool use**.
 | :--- | :--- |
 | [![Helm #33074 · Merged](https://img.shields.io/badge/Helm_%2333074-Merged-8250DF?style=flat-square&logo=helm&logoColor=white)](https://github.com/helm/helm/pull/33074) | **CNCF Helm** · Disabled HTTP keep-alive in the registry test client. |
 | [![mcp-go #1491 · Merged](https://img.shields.io/badge/mcp--go_%231491-Merged-8250DF?style=flat-square&logo=go&logoColor=white)](https://github.com/mark3labs/mcp-go/pull/1491) | **mark3labs/mcp-go** · Made SSE session tool updates atomic for concurrent readers. |
+
+## Industry experience
+
+**3SBio (三生制药)** · AI Agent Engineering Intern · December 2026 – present
+
+- Develop AI assistants that help pharmaceutical teams track hospital access and check data quality.
+- Build retrieval pipelines that combine structured business records with relevant passages from internal documents.
+- Validate tool inputs against schemas and enforce business rules before agents execute actions.
